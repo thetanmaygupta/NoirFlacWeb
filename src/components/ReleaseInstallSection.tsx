@@ -4,7 +4,6 @@ import {
   NOIRFLAC_RELEASE,
   RELEASE_NOTES_V12,
 } from '../data/noirflacData';
-import type { LiveGitHubData } from '../hooks/useNoirFlacGithub';
 import { MaterialIcon } from './MaterialIcons';
 
 export type ReleaseSectionTab = 'install' | 'release';
@@ -12,44 +11,23 @@ export type ReleaseSectionTab = 'install' | 'release';
 interface ReleaseInstallSectionProps {
   activeTab: ReleaseSectionTab;
   onTabChange: (tab: ReleaseSectionTab) => void;
-  github: LiveGitHubData;
 }
 
 export function ReleaseInstallSection({
   activeTab,
   onTabChange,
-  github,
 }: ReleaseInstallSectionProps) {
-  const releaseDisplayName =
-    github.releaseDisplayName || `NoirFLAC ${NOIRFLAC_RELEASE.codename}`;
-  const releaseTitle = github.latestName || NOIRFLAC_RELEASE.fullTitle;
-  const apkFilename = github.apkFilename || NOIRFLAC_RELEASE.apkFilename;
-  const apkDownloadUrl = github.apkDownloadUrl || NOIRFLAC_LINKS.releases;
-  const releaseUrl = github.releaseUrl || NOIRFLAC_LINKS.releases;
-  const releaseNotes =
-    github.releaseNotes && github.releaseNotes.length > 0
-      ? github.releaseNotes
-      : RELEASE_NOTES_V12;
+  const releaseDisplayName = `NoirFLAC ${NOIRFLAC_RELEASE.codename}`;
+  const releaseTitle = NOIRFLAC_RELEASE.fullTitle;
+  const apkDownloadUrl = NOIRFLAC_LINKS.releases;
+  const releaseUrl = NOIRFLAC_LINKS.releases;
+  const releaseNotes = RELEASE_NOTES_V12;
   const notesGridCols =
     releaseNotes.length === 1
       ? 'lg:grid-cols-1'
       : releaseNotes.length === 2
         ? 'lg:grid-cols-2'
         : 'lg:grid-cols-3';
-
-  const apkLabel = /^pulset/i.test(apkFilename)
-    ? 'the latest release APK'
-    : apkFilename;
-
-  const dynamicInstallSteps = INSTALL_STEPS.map((step) =>
-    step.number === '01'
-      ? {
-          ...step,
-          title: `Download ${releaseDisplayName}`,
-          detail: `Tap Download APK above or grab ${apkLabel} from GitHub Releases on your Android phone.`,
-        }
-      : step
-  );
 
   return (
     <section id="install" className="px-4 py-6 sm:px-6 sm:py-9 lg:px-8 lg:py-12">
@@ -61,9 +39,9 @@ export function ReleaseInstallSection({
                 aria-hidden="true"
                 className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--m3-primary)] shadow-[0_0_6px_rgba(245,166,35,0.85)]"
               />
-              <span className="text-[var(--m3-text)]">{github.latestTag}</span>
+              <span className="text-[var(--m3-text)]">{NOIRFLAC_RELEASE.version}</span>
               <span aria-hidden="true" className="text-[var(--m3-outline-strong)]">·</span>
-              <span>{github.apkSizeLabel || '800 KB'} APK</span>
+              <span>{NOIRFLAC_RELEASE.minAndroid}</span>
             </div>
             <h2 className="text-[clamp(2rem,4vw,3rem)] leading-[1.08] font-bold tracking-[-0.025em] text-balance text-[var(--m3-text)]">
               Install &amp; releases
@@ -139,7 +117,7 @@ export function ReleaseInstallSection({
               className="mt-7"
             >
               <ol className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
-                {dynamicInstallSteps.map((step) => (
+                {INSTALL_STEPS.map((step) => (
                   <li key={step.number} className="flex flex-col">
                     <p className="font-mono text-xs font-medium text-[var(--m3-primary)] tabular-nums">
                       Step {step.number}

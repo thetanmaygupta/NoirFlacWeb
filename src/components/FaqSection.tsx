@@ -1,33 +1,9 @@
 import { useState } from 'react';
-import { FAQ_ITEMS, NOIRFLAC_RELEASE } from '../data/noirflacData';
+import { FAQ_ITEMS } from '../data/noirflacData';
 import { MaterialIcon } from './MaterialIcons';
 
-interface FaqSectionProps {
-  releaseDisplayName?: string;
-  apkFilename?: string;
-  apkSizeLabel?: string | null;
-}
-
-export function FaqSection({
-  releaseDisplayName = `NoirFLAC ${NOIRFLAC_RELEASE.codename}`,
-  apkFilename = NOIRFLAC_RELEASE.apkFilename,
-  apkSizeLabel,
-}: FaqSectionProps) {
+export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const defaultReleaseDisplayName = `NoirFLAC ${NOIRFLAC_RELEASE.codename}`;
-  const liveSize = apkSizeLabel || '800 KB';
-
-  const releaseLabel =
-    apkFilename && !/^pulset/i.test(apkFilename)
-      ? `${releaseDisplayName} (${apkFilename})`
-      : releaseDisplayName;
-
-  const items = FAQ_ITEMS.map((item) => ({
-    ...item,
-    answer: item.answer
-      .replaceAll(defaultReleaseDisplayName, releaseLabel)
-      .replaceAll('800 KB', liveSize),
-  }));
 
   return (
     <section
@@ -46,7 +22,7 @@ export function FaqSection({
           </div>
 
           <div className="mt-10 space-y-4">
-            {items.map((item, index) => {
+            {FAQ_ITEMS.map((item, index) => {
               const isOpen = openIndex === index;
               return (
                 <div

@@ -1,28 +1,17 @@
 import { useState } from 'react';
-import { NOIRFLAC_LINKS, SCREENSHOTS_18 } from '../data/noirflacData';
-import type { LiveGitHubData } from '../hooks/useNoirFlacGithub';
+import { NOIRFLAC_LINKS, NOIRFLAC_RELEASE, SCREENSHOTS_18 } from '../data/noirflacData';
 import { MaterialIcon } from './MaterialIcons';
 
 interface HeroSectionProps {
   onOpenInstallGuide: () => void;
-  github: LiveGitHubData;
 }
 
-export function HeroSection({ onOpenInstallGuide, github }: HeroSectionProps) {
-  const [fallbackStage, setFallbackStage] = useState<0 | 1 | 2>(0);
+export function HeroSection({ onOpenInstallGuide }: HeroSectionProps) {
+  const [imgError, setImgError] = useState(false);
 
   const heroScreen = SCREENSHOTS_18[17] ?? SCREENSHOTS_18[0];
   const fallbackScreen = SCREENSHOTS_18[0];
-  const liveHeroUrl = github.liveScreenshots?.find(
-    (file) => file.name.toLowerCase() === 'screen_18.png'
-  )?.downloadUrl;
-
-  const imgSrc =
-    fallbackStage === 0 && heroScreen.optimizedUrl
-      ? heroScreen.optimizedUrl
-      : fallbackStage <= 1
-        ? liveHeroUrl || heroScreen.githubUrl
-        : fallbackScreen.fallbackImageUrl || heroScreen.githubUrl;
+  const imgSrc = !imgError ? heroScreen.optimizedUrl : fallbackScreen.optimizedUrl;
 
   return (
     <section
@@ -44,19 +33,13 @@ export function HeroSection({ onOpenInstallGuide, github }: HeroSectionProps) {
                 ·
               </span>
               <span className="font-mono font-medium text-[var(--m3-primary)] tabular-nums">
-                {github.latestTag}
+                {NOIRFLAC_RELEASE.version}
               </span>
             </div>
 
             <h1 className="text-[32px] leading-[1.08] font-bold tracking-[-0.03em] text-balance sm:text-[clamp(2.5rem,5.5vw,4.35rem)] sm:leading-[1.03] sm:tracking-[-0.035em]">
               <span className="text-[var(--m3-text)]">Bit-Perfect Hi-Res Audio</span>{' '}
-              <span className="text-[var(--m3-accent-text)]">
-                in{' '}
-                <span className="font-mono tracking-[-0.04em] tabular-nums">
-                  {github.apkSizeLabel || '800 KB'}
-                </span>
-                .
-              </span>
+              <span className="text-[var(--m3-accent-text)]">for Android.</span>
             </h1>
 
             <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-[var(--m3-text-muted)] sm:text-lg">
@@ -68,17 +51,17 @@ export function HeroSection({ onOpenInstallGuide, github }: HeroSectionProps) {
               <button
                 type="button"
                 onClick={onOpenInstallGuide}
-                className="inline-flex min-h-[54px] cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[var(--m3-primary)] px-7 py-3.5 text-sm font-bold text-[var(--m3-on-primary)] whitespace-nowrap shadow-[0_10px_28px_rgba(245,166,35,0.24)] transition-all duration-150 hover:bg-[var(--m3-primary-hover)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--m3-primary)]"
+                className="inline-flex min-h-[54px] cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[var(--m3-primary)] px-7 py-3.5 text-[15px] font-bold text-[var(--m3-on-primary)] whitespace-nowrap shadow-[0_10px_28px_rgba(245,166,35,0.24)] transition-all duration-150 hover:bg-[var(--m3-primary-hover)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--m3-primary)]"
               >
                 <MaterialIcon name="download" className="h-[18px] w-[18px]" />
                 <span>Download NoirFLAC</span>
               </button>
 
               <a
-                href={github.repoUrl || NOIRFLAC_LINKS.repo}
+                href={NOIRFLAC_LINKS.repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full border border-[var(--m3-outline-strong)] bg-[var(--m3-surface)] px-7 py-3.5 text-sm font-medium text-[var(--m3-text)] whitespace-nowrap transition-colors duration-150 hover:border-[var(--m3-accent-border)] hover:bg-[var(--m3-surface-high)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--m3-primary)]"
+                className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full border border-[var(--m3-outline-strong)] bg-[var(--m3-surface)] px-7 py-3.5 text-[15px] font-medium text-[var(--m3-text)] whitespace-nowrap transition-colors duration-150 hover:border-[var(--m3-accent-border)] hover:bg-[var(--m3-surface-high)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--m3-primary)]"
               >
                 <MaterialIcon name="code" className="h-[18px] w-[18px] text-[var(--m3-accent-text)]" />
                 <span>View source</span>
@@ -102,12 +85,7 @@ export function HeroSection({ onOpenInstallGuide, github }: HeroSectionProps) {
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
-                referrerPolicy="no-referrer"
-                onError={() => {
-                  if (fallbackStage < 2) {
-                    setFallbackStage((s) => (s + 1) as 0 | 1 | 2);
-                  }
-                }}
+                onError={() => setImgError(true)}
                 className="block h-auto w-full drop-shadow-[0_24px_48px_rgba(0,0,0,0.72)]"
               />
             </div>

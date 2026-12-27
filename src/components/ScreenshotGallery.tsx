@@ -1,86 +1,34 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { SCREENSHOTS_18, type ScreenshotItem } from '../data/noirflacData';
-import type { LiveGitHubData } from '../hooks/useNoirFlacGithub';
 import { MaterialIcon } from './MaterialIcons';
 import { SyncedLyricsPreview } from './SyncedLyricsPreview';
 
-interface ScreenshotGalleryProps {
-  github: LiveGitHubData;
-}
-
 interface ScreenVisualProps {
   screen: ScreenshotItem;
-  isFirst: boolean;
+  isEager: boolean;
 }
 
-function ScreenVisual({ screen, isFirst }: ScreenVisualProps) {
-  const [stage, setStage] = useState<0 | 1 | 2 | 3>(0);
+function ScreenVisual({ screen, isEager }: ScreenVisualProps) {
+  const [hasError, setHasError] = useState(false);
 
-  useEffect(() => {
-    setStage(0);
-  }, [screen.id, screen.optimizedUrl, screen.githubUrl]);
-
-  const loadingMode = isFirst ? 'eager' : 'lazy';
-
-  if (stage === 0 && screen.optimizedUrl) {
+  if (!hasError && screen.optimizedUrl) {
     return (
       <img
         src={screen.optimizedUrl}
         alt={`NoirFLAC Android app screenshot ${screen.index}`}
         width={364}
         height={759}
-        loading={loadingMode}
+        loading={isEager ? 'eager' : 'lazy'}
         decoding="async"
         draggable={false}
-        onError={() => setStage(1)}
+        onError={() => setHasError(true)}
         className="block h-full w-full select-none object-cover object-top"
       />
     );
   }
 
-  if (stage <= 1) {
-    return (
-      <img
-        src={screen.githubUrl}
-        alt={`NoirFLAC Android app screenshot ${screen.index}`}
-        width={364}
-        height={759}
-        loading={loadingMode}
-        decoding="async"
-        referrerPolicy="no-referrer"
-        draggable={false}
-        onError={() => {
-          if (screen.isInteractiveLyricsFallback || screen.fallbackImageUrl) {
-            setStage(2);
-          } else {
-            setStage(3);
-          }
-        }}
-        className="block h-full w-full select-none object-cover object-top"
-      />
-    );
-  }
-
-  if (stage === 2) {
-    if (screen.isInteractiveLyricsFallback) {
-      return <SyncedLyricsPreview compact />;
-    }
-    if (screen.fallbackImageUrl) {
-      return (
-        <img
-          src={screen.fallbackImageUrl}
-          alt={`NoirFLAC Android app screenshot ${screen.index}`}
-          width={364}
-          height={759}
-          loading={loadingMode}
-          decoding="async"
-          referrerPolicy="no-referrer"
-          draggable={false}
-          onError={() => setStage(3)}
-          className={`block h-full w-full select-none object-cover ${screen.fallbackClassName ?? 'scale-100 object-center'}`}
-        />
-      );
-    }
+  if (screen.isInteractiveLyricsFallback) {
+    return <SyncedLyricsPreview compact />;
   }
 
   return (
@@ -95,7 +43,7 @@ function ScreenVisual({ screen, isFirst }: ScreenVisualProps) {
   );
 }
 
-export function ScreenshotGallery({ github }: ScreenshotGalleryProps) {
+export function ScreenshotGallery() {
   const [activeIndex, setActiveIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -105,36 +53,7 @@ export function ScreenshotGallery({ github }: ScreenshotGalleryProps) {
     scrollStart: 0,
   });
 
-  const screens = useMemo<ScreenshotItem[]>(() => {
-    if (!github.liveScreenshots || github.liveScreenshots.length === 0) {
-      return SCREENSHOTS_18;
-    }
-
-    const fallbackByName = new Map(
-      SCREENSHOTS_18.map((slot) => [slot.filename.toLowerCase(), slot])
-    );
-
-    return github.liveScreenshots.map((file, idx) => {
-      const matched = fallbackByName.get(file.name.toLowerCase());
-      if (matched) {
-        return {
-          ...matched,
-          index: idx + 1,
-          githubUrl: file.downloadUrl,
-        };
-      }
-      return {
-        id: `screen-${String(idx + 1).padStart(2, '0')}`,
-        index: idx + 1,
-        filename: file.name,
-        caption: `Screen ${idx + 1}`,
-        summary: 'NoirFLAC Android music player interface.',
-        specs: file.name,
-        githubUrl: file.downloadUrl,
-      };
-    });
-  }, [github.liveScreenshots]);
-
+  const screens = SCREENSHOTS_18;
   const safeIndex = Math.min(activeIndex, screens.length - 1);
 
   const getStepSize = () => (window.innerWidth >= 768 ? 3 : 1);
@@ -276,7 +195,7 @@ export function ScreenshotGallery({ github }: ScreenshotGalleryProps) {
               className="w-[82vw] max-w-[320px] shrink-0 snap-start overflow-hidden rounded-[2.2rem] bg-[#050507] shadow-[0_20px_54px_rgba(0,0,0,0.55)] md:w-[calc((100%-2rem)/3)] md:max-w-none"
             >
               <div className="aspect-[9/19.4] w-full overflow-hidden">
-                <ScreenVisual screen={screen} isFirst={index === 0} />
+                <ScreenVisual screen={screen} isEager={index < 3} />
               </div>
             </div>
           ))}
@@ -284,7 +203,7 @@ export function ScreenshotGallery({ github }: ScreenshotGalleryProps) {
       </div>
 
       <div className="mx-auto mt-4 max-w-[220px] px-4">
-                <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
+        <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
           <div
             className="h-full rounded-full bg-[var(--m3-primary)] transition-[width] duration-200 ease-out"
             style={{ width: `${progressPercent}%` }}
