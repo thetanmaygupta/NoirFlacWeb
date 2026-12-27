@@ -4,4 +4,4 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
-Sitemap: https://noirflac.website
+Sitemap: https://noirflac.website/sitemap.xml
