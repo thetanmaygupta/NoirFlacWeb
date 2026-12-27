@@ -3,7 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B0B0E" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="canonical" href="https://noirflac.website" />
     <title>Privacy Policy — NoirFLAC</title>
+    <meta
+      name="description"
+      content="Privacy Policy for NoirFLAC Android music player and noirflac.website."
+    />
     <link rel="preconnect" href="https://googleapis.com" />
     <link rel="preconnect" href="https://gstatic.com" crossorigin />
     <link
@@ -12,166 +19,224 @@
     />
     <style>
       :root {
-        --m3-bg: #0b0b0e;
-        --m3-surface: #141418;
-        --m3-surface-high: #1a1a20;
-        --m3-primary: #f5a623;
-        --m3-primary-hover: #f8b849;
-        --m3-accent-border: rgba(245, 166, 35, 0.42);
-        --m3-text: #f4f4f6;
-        --m3-text-muted: #a1a1aa;
-        --m3-outline: #222228;
+        --bg: #0b0b0e;
+        --surface: #131318;
+        --surface-high: #1b1b22;
+        --outline: rgba(255, 255, 255, 0.1);
+        --outline-strong: rgba(255, 255, 255, 0.16);
+        --text: #f4f4f6;
+        --text-muted: #a1a1aa;
+        --text-subtle: #71717a;
+        --primary: #f5a623;
+        --primary-hover: #ffb84d;
       }
       * {
         box-sizing: border-box;
+        margin: 0;
+        padding: 0;
       }
       body {
-        margin: 0;
-        font-family: "Manrope", system-ui, -apple-system, sans-serif;
-        background-color: var(--m3-bg);
-        color: var(--m3-text);
-        line-height: 1.75;
-        padding: 2.5rem 1.25rem;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        padding: 24px 16px 48px;
       }
       .container {
-        max-width: 780px;
+        max-width: 760px;
         margin: 0 auto;
-        background: var(--m3-surface);
-        border: 1px solid var(--m3-outline);
-        border-radius: 20px;
-        padding: 2.5rem 2.25rem;
       }
-      .top-bar {
+      .topbar {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        margin-bottom: 1.75rem;
-        padding-bottom: 1.25rem;
-        border-bottom: 1px solid var(--m3-outline);
+        justify-content: space-between;
+        margin-bottom: 20px;
       }
       .brand {
-        font-family: "Outfit", system-ui, sans-serif;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+        font-family: 'Outfit', sans-serif;
         font-weight: 700;
         font-size: 1.15rem;
-        color: var(--m3-text);
-        text-decoration: none;
-      }
-      .back-btn {
-        color: var(--m3-primary);
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.92rem;
-        padding: 0.4rem 0.9rem;
-        border-radius: 999px;
-        border: 1px solid var(--m3-accent-border);
-        background: rgba(245, 166, 35, 0.08);
-      }
-      .back-btn:hover {
-        background: rgba(245, 166, 35, 0.16);
-      }
-      h1 {
-        font-family: "Outfit", system-ui, sans-serif;
-        margin: 0 0 0.35rem;
-        font-size: 2rem;
         letter-spacing: -0.02em;
       }
+      .brand-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--primary);
+        box-shadow: 0 0 10px rgba(245, 166, 35, 0.85);
+      }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--outline-strong);
+        background: var(--surface);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 600;
+        transition: border-color 0.15s, background-color 0.15s;
+      }
+      .back-link:hover {
+        border-color: rgba(245, 166, 35, 0.45);
+        background: var(--surface-high);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--outline);
+        border-radius: 28px;
+        padding: 28px 24px;
+      }
+      @media (min-width: 640px) {
+        body {
+          padding: 36px 24px 64px;
+        }
+        .card {
+          padding: 40px 44px;
+        }
+      }
+      .badge {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        color: var(--primary);
+        background: rgba(245, 166, 35, 0.1);
+        border: 1px solid rgba(245, 166, 35, 0.25);
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-family: 'Outfit', sans-serif;
+        font-size: clamp(1.75rem, 4vw, 2.35rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        margin-bottom: 8px;
+      }
       .updated {
-        color: var(--m3-text-muted);
-        font-size: 0.9rem;
-        margin-bottom: 2rem;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        color: var(--text-subtle);
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--outline);
       }
       h2 {
-        font-family: "Outfit", system-ui, sans-serif;
-        margin-top: 2rem;
-        margin-bottom: 0.5rem;
-        font-size: 1.18rem;
-        color: var(--m3-primary);
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-top: 24px;
+        margin-bottom: 8px;
       }
-      p, li {
-        color: #d4d4d8;
-        font-size: 0.97rem;
+      p {
+        color: var(--text-muted);
+        font-size: 0.96rem;
+        margin-bottom: 12px;
       }
       ul {
-        padding-left: 1.25rem;
+        color: var(--text-muted);
+        font-size: 0.96rem;
+        padding-left: 20px;
+        margin-bottom: 14px;
+      }
+      li {
+        margin-bottom: 6px;
       }
       a {
-        color: var(--m3-primary);
+        color: var(--primary);
+        text-decoration: underline;
+        text-underline-offset: 4px;
       }
-      footer {
-        margin-top: 2.5rem;
-        padding-top: 1.25rem;
-        border-top: 1px solid var(--m3-outline);
-        font-size: 0.88rem;
-        color: var(--m3-text-muted);
+      a:hover {
+        color: var(--primary-hover);
+      }
+      .footer-note {
+        margin-top: 28px;
+        padding-top: 18px;
+        border-top: 1px solid var(--outline);
         display: flex;
-        justify-content: space-between;
         flex-wrap: wrap;
-        gap: 0.75rem;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.82rem;
+        color: var(--text-subtle);
       }
     </style>
   </head>
   <body>
     <main class="container">
-      <div class="top-bar">
-        <a href="/" class="brand">NoirFLAC</a>
-        <a href="/" class="back-btn">&larr; Back to Home</a>
+      <div class="topbar">
+        <a href="/" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>NoirFLAC</span>
+        </a>
+        <a href="/" class="back-link">&larr; Back to Home</a>
       </div>
 
-      <h1>Privacy Policy</h1>
-      <p class="updated">Effective Date: December 21, 2026</p>
+      <article class="card">
+        <span class="badge">Privacy &amp; Transparency</span>
+        <h1>Privacy Policy</h1>
+        <p class="updated">Last updated: December 28, 2026</p>
 
-      <p>
-        Welcome to <strong>NoirFLAC</strong> (<strong>noirflac.website</strong>). Your privacy is important to us. This Privacy Policy explains how information is handled when you visit our website or use the NoirFLAC Android application.
-      </p>
+        <h2>1. Overview</h2>
+        <p>
+          NoirFLAC (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) respects your privacy. This policy explains how information is handled across the NoirFLAC Android application and our official website at
+          <a href="https://noirflac.website">noirflac.website</a>.
+        </p>
 
-      <h2>1. NoirFLAC Android Application</h2>
-      <p>
-        NoirFLAC is an offline-first, local hi-res audio player for Android. The app reads local audio files and metadata stored on your device solely to organize and play your music library. NoirFLAC does not require an account, does not upload your music files, and does not sell personal user data.
-      </p>
+        <h2>2. NoirFLAC Android Application</h2>
+        <p>
+          NoirFLAC is built for private, local-first audio playback:
+        </p>
+        <ul>
+          <li><strong>No accounts or analytics:</strong> The app does not require registration and contains zero advertisements, tracking SDKs, or behavioral analytics.</li>
+          <li><strong>Local media access:</strong> Storage permissions are used solely to read and play your local audio files (FLAC, WAV, OPUS, AAC, OGG, MP3) and display embedded album artwork on your device.</li>
+          <li><strong>On-demand network requests:</strong> Local playback works 100% offline. Any optional network connection (such as checking for updates) occurs only when initiated by you.</li>
+        </ul>
 
-      <h2>2. Website Log Files &amp; Hosting</h2>
-      <p>
-        Like most standard websites, <strong>noirflac.website</strong> (hosted via Cloudflare) may process basic non-identifying technical data such as browser type, referring pages, approximate country/region, and timestamps to maintain security and reliable delivery.
-      </p>
+        <h2>3. Website &amp; Advertising (Google AdSense)</h2>
+        <p>
+          On <a href="https://noirflac.website">noirflac.website</a>, we use third-party services including Google AdSense to help support ongoing development:
+        </p>
+        <ul>
+          <li>Third-party vendors, including Google, use cookies to serve ads based on a user&rsquo;s prior visits to this website or other websites.</li>
+          <li>Google&rsquo;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.</li>
+          <li>You may opt out of personalized advertising by visiting <a href="https://google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> or <a href="https://aboutads.info" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</li>
+        </ul>
 
-      <h2>3. Google AdSense &amp; Advertising Cookies</h2>
-      <p>
-        We use <strong>Google AdSense</strong> to display advertisements on <strong>noirflac.website</strong>.
-      </p>
-      <ul>
-        <li>
-          Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites on the internet.
-        </li>
-        <li>
-          Google's use of advertising cookies enables it and its partners to serve ads to visitors based on their visit to <strong>noirflac.website</strong> and/or other sites on the internet.
-        </li>
-        <li>
-          You may opt out of personalized advertising at any time by visiting Google Ad Settings at
-          <strong>https://google.com</strong> or <strong>www.aboutads.info/choices</strong>.
-        </li>
-      </ul>
+        <h2>4. Hosting &amp; Server Logs</h2>
+        <p>
+          This website is hosted on Cloudflare. Cloudflare may process standard technical request metadata (such as IP address, browser user-agent, and TLS connection data) strictly to deliver content securely and protect against abuse.
+        </p>
 
-      <h2>4. Third-Party Links (GitHub)</h2>
-      <p>
-        Our website links to our official GitHub repository (<strong>https://github.com</strong>) for source code, documentation, and APK releases. When you visit GitHub, GitHub's own Privacy Statement governs your interaction on their platform.
-      </p>
+        <h2>5. Children&rsquo;s Privacy</h2>
+        <p>
+          Neither the NoirFLAC application nor this website knowingly collects personal information from children under the age of 13.
+        </p>
 
-      <h2>5. Children's Information</h2>
-      <p>
-        <strong>noirflac.website</strong> does not knowingly collect any personally identifiable information from children under the age of 13.
-      </p>
+        <h2>6. Contact &amp; About</h2>
+        <p>
+          NoirFLAC is developed and maintained by Tanmay Gupta. For questions regarding this Privacy Policy or the NoirFLAC app, open an issue on
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub (@thetanmaygupta)</a>
+          or email
+          <a href="mailto:contact@noirflac.website">contact@noirflac.website</a>.
+        </p>
 
-      <h2>6. Contact &amp; About</h2>
-      <p>
-        NoirFLAC is developed and maintained by Tanmay Gupta. For questions regarding this Privacy Policy or the NoirFLAC app, open an issue at
-        <strong>https://github.com</strong> or email
-        <a href="mailto:contact@noirflac.website">contact@noirflac.website</a>.
-      </p>
-
-      <footer>
-        <span>&copy; 2026 NoirFLAC. All rights reserved.</span>
-        <a href="/">Home</a>
-      </footer>
+        <div class="footer-note">
+          <span>&copy; 2026 Tanmay Gupta (@thetanmaygupta)</span>
+          <span>NoirFLAC &middot; Open-Source Hi-Res Audio</span>
+        </div>
+      </article>
     </main>
   </body>
 </html>
