@@ -188,7 +188,7 @@ export function Footer({
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-6 flex flex-col gap-2 border-t border-[var(--m3-outline)] pt-5 text-sm text-[var(--m3-text-subtle)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-2 border-t border-[var(--m3-outline)] pt-5 text-sm font-semibold text-[var(--m3-text)] sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {currentIndiaYear} All rights reserved to{' '}
             <a
@@ -196,14 +196,14 @@ export function Footer({
               aria-label="Tanmay Gupta on GitHub"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--m3-text-muted)] underline decoration-white/25 underline-offset-4 transition-colors hover:text-[var(--m3-text)] hover:decoration-white"
+              className="font-bold text-[var(--m3-text)] underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
             >
               @thetanmaygupta
             </a>
             .
           </p>
-          <p className="font-mono text-xs text-[var(--m3-text-subtle)]">
-            Bit-Perfect Local Audio
+          <p className="font-mono text-xs font-bold tracking-wide text-[var(--m3-text)]">
+            NoirFlac Music Player
           </p>
         </div>
       </div>
