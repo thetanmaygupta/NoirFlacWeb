@@ -30,25 +30,28 @@ export function FaqSection({
   }));
 
   return (
-    <section id="faq" className="px-4 pt-6 pb-5 sm:px-6 sm:pt-9 sm:pb-7 lg:px-8 lg:pt-12 lg:pb-8">
+    <section
+      id="faq"
+      className="px-4 pt-8 pb-10 sm:px-6 sm:pt-12 sm:pb-14 lg:px-8 lg:pt-16 lg:pb-16"
+    >
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-3xl">
+        <div className="mx-auto max-w-4xl">
           <div className="text-center">
             <h2 className="text-[clamp(2rem,4vw,3rem)] leading-[1.08] font-bold tracking-[-0.025em] text-balance text-[var(--m3-text)]">
               Questions
             </h2>
-            <p className="mx-auto mt-2 max-w-xl text-base leading-relaxed text-[var(--m3-text-muted)]">
+            <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-[var(--m3-text-muted)] sm:text-lg">
               Quick answers on privacy, supported formats, and installing the APK.
             </p>
           </div>
 
-          <div className="mt-8 space-y-3">
-          {items.map((item, index) => {
+          <div className="mt-10 space-y-4">
+            {items.map((item, index) => {
               const isOpen = openIndex === index;
               return (
                 <div
                   key={item.question}
-                  className={`overflow-hidden rounded-[20px] border bg-[var(--m3-surface-low)] transition-colors duration-150 hover:border-[var(--m3-accent-border)] ${
+                  className={`overflow-hidden rounded-[22px] border bg-[var(--m3-surface-low)] transition-colors duration-150 hover:border-[var(--m3-accent-border)] ${
                     isOpen ? 'border-[var(--m3-accent-border)]' : 'border-[var(--m3-outline)]'
                   }`}
                 >
@@ -56,24 +59,24 @@ export function FaqSection({
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[var(--m3-surface-high)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--m3-primary)] sm:px-6 sm:py-5"
+                    className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-[var(--m3-surface-high)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--m3-primary)] sm:px-7 sm:py-6"
                   >
-                    <span className="font-display text-base font-semibold text-[var(--m3-text)] sm:text-lg">
+                    <span className="font-display text-lg font-semibold text-[var(--m3-text)] sm:text-xl">
                       {item.question}
                     </span>
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--m3-primary-container)] text-[var(--m3-accent-text)]">
-                      <MaterialIcon name={isOpen ? 'remove' : 'add'} className="h-4 w-4" />
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--m3-primary-container)] text-[var(--m3-accent-text)]">
+                      <MaterialIcon name={isOpen ? 'remove' : 'add'} className="h-5 w-5" />
                     </span>
                   </button>
 
                   {isOpen && (
-                    <div className="border-t border-[var(--m3-outline)] px-5 pt-4 pb-5 text-sm leading-relaxed text-[var(--m3-text-muted)] sm:px-6 sm:pb-6 sm:text-[15px]">
+                    <div className="border-t border-[var(--m3-outline)] px-6 pt-5 pb-6 text-base leading-relaxed text-[var(--m3-text-muted)] sm:px-7 sm:pb-7 sm:text-[17px]">
                       {item.answer}
                     </div>
                   )}
                 </div>
               );
-          })}
+            })}
           </div>
         </div>
       </div>
