@@ -3,6 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      async
+      src="https://googlesyndication.com"
+      crossorigin="anonymous"
+    ></script>
     <meta name="theme-color" content="#0B0B0E" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="canonical" href="https://noirflac.website" />
@@ -167,9 +172,25 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
+        align-items: center;
         gap: 8px;
-        font-size: 0.8rem;
-        color: var(--text-subtle);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .footer-note a {
+        color: var(--text);
+        font-weight: 700;
+        text-decoration-color: rgba(255, 255, 255, 0.4);
+      }
+      .footer-note a:hover {
+        text-decoration-color: #ffffff;
+      }
+      .footer-tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text);
       }
     </style>
   </head>
@@ -231,8 +252,11 @@
         </p>
 
         <div class="footer-note">
-          <span>&copy; 2026 Tanmay Gupta (@thetanmaygupta)</span>
-          <span>NoirFLAC &middot; Open-Source Hi-Res Audio</span>
+          <span>
+            &copy; 2026 All rights reserved to
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">@thetanmaygupta</a>.
+          </span>
+          <span class="footer-tag">NoirFlac Music Player</span>
         </div>
       </article>
     </main>
