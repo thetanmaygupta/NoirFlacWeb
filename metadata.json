@@ -1,0 +1,8 @@
+{
+  "name": "NoirFLAC",
+  "description": "Open-source bit-perfect Hi-Res Android music player with 192 kHz USB DAC bypass, Bluetooth telemetry, parametric EQ, ReplayGain, and synced lyrics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

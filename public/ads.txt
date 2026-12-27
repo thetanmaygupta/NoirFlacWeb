@@ -1,0 +1,3 @@
+# Google AdSense Authorized Digital Sellers
+# Replace pub-XXXXXXXXXXXXXXXX with your AdSense Publisher ID and uncomment the line below:
+# google.com, pub-5729952986446551, DIRECT, f08c47fec0942fa0
