@@ -39,9 +39,9 @@
         background: var(--bg);
         color: var(--text);
         font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-        line-height: 1.65;
+        line-height: 1.55;
         -webkit-font-smoothing: antialiased;
-        padding: 24px 16px 48px;
+        padding: 16px 14px 28px;
       }
       .container {
         max-width: 760px;
@@ -51,22 +51,22 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 20px;
+        margin-bottom: 14px;
       }
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
+        gap: 9px;
         text-decoration: none;
         color: var(--text);
         font-family: 'Outfit', sans-serif;
         font-weight: 700;
-        font-size: 1.15rem;
+        font-size: 1.1rem;
         letter-spacing: -0.02em;
       }
       .brand-dot {
-        width: 9px;
-        height: 9px;
+        width: 8px;
+        height: 8px;
         border-radius: 50%;
         background: var(--primary);
         box-shadow: 0 0 10px rgba(245, 166, 35, 0.85);
@@ -75,13 +75,13 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 8px 16px;
+        padding: 6px 14px;
         border-radius: 999px;
         border: 1px solid var(--outline-strong);
         background: var(--surface);
         color: var(--text);
         text-decoration: none;
-        font-size: 0.875rem;
+        font-size: 0.84rem;
         font-weight: 600;
         transition: border-color 0.15s, background-color 0.15s;
       }
@@ -92,65 +92,65 @@
       .card {
         background: var(--surface);
         border: 1px solid var(--outline);
-        border-radius: 28px;
-        padding: 28px 24px;
+        border-radius: 24px;
+        padding: 22px 20px;
       }
       @media (min-width: 640px) {
         body {
-          padding: 36px 24px 64px;
+          padding: 24px 20px 36px;
         }
         .card {
-          padding: 40px 44px;
+          padding: 28px 34px;
         }
       }
       .badge {
         display: inline-block;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         color: var(--primary);
         background: rgba(245, 166, 35, 0.1);
         border: 1px solid rgba(245, 166, 35, 0.25);
-        padding: 4px 12px;
+        padding: 3px 10px;
         border-radius: 999px;
-        margin-bottom: 14px;
+        margin-bottom: 10px;
       }
       h1 {
         font-family: 'Outfit', sans-serif;
-        font-size: clamp(1.75rem, 4vw, 2.35rem);
+        font-size: clamp(1.65rem, 4vw, 2.15rem);
         font-weight: 700;
         line-height: 1.15;
         letter-spacing: -0.025em;
-        margin-bottom: 8px;
+        margin-bottom: 4px;
       }
       .updated {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         color: var(--text-subtle);
-        margin-bottom: 24px;
-        padding-bottom: 20px;
+        margin-bottom: 16px;
+        padding-bottom: 14px;
         border-bottom: 1px solid var(--outline);
       }
       h2 {
         font-family: 'Outfit', sans-serif;
-        font-size: 1.15rem;
+        font-size: 1.08rem;
         font-weight: 600;
         color: var(--text);
-        margin-top: 24px;
-        margin-bottom: 8px;
+        margin-top: 16px;
+        margin-bottom: 6px;
       }
       p {
         color: var(--text-muted);
-        font-size: 0.96rem;
-        margin-bottom: 12px;
+        font-size: 0.94rem;
+        margin-bottom: 8px;
       }
       ul {
         color: var(--text-muted);
-        font-size: 0.96rem;
-        padding-left: 20px;
-        margin-bottom: 14px;
+        font-size: 0.94rem;
+        padding-left: 18px;
+        margin-bottom: 10px;
       }
       li {
-        margin-bottom: 6px;
+        margin-bottom: 4px;
       }
       a {
         color: var(--primary);
@@ -161,14 +161,14 @@
         color: var(--primary-hover);
       }
       .footer-note {
-        margin-top: 28px;
-        padding-top: 18px;
+        margin-top: 18px;
+        padding-top: 14px;
         border-top: 1px solid var(--outline);
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         gap: 8px;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         color: var(--text-subtle);
       }
     </style>
@@ -195,9 +195,7 @@
         </p>
 
         <h2>2. NoirFLAC Android Application</h2>
-        <p>
-          NoirFLAC is built for private, local-first audio playback:
-        </p>
+        <p>NoirFLAC is built for private, local-first audio playback:</p>
         <ul>
           <li><strong>No accounts or analytics:</strong> The app does not require registration and contains zero advertisements, tracking SDKs, or behavioral analytics.</li>
           <li><strong>Local media access:</strong> Storage permissions are used solely to read and play your local audio files (FLAC, WAV, OPUS, AAC, OGG, MP3) and display embedded album artwork on your device.</li>

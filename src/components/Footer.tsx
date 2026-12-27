@@ -29,9 +29,9 @@ export function Footer({
   const currentIndiaYear = getIndianCalendarYear();
 
   return (
-    <footer className="relative z-10 px-4 pt-4 pb-14 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl rounded-[32px] border border-[var(--m3-outline)] bg-[var(--m3-surface-low)] p-8 sm:p-10">
-        <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-start">
+    <footer className="relative z-10 px-4 pt-2 pb-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl rounded-[32px] border border-[var(--m3-outline)] bg-[var(--m3-surface-low)] p-6 sm:p-8">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-start">
           {/* Left: Brand, Tagline & Social Icons */}
           <div className="max-w-sm">
             <a
@@ -40,7 +40,7 @@ export function Footer({
             >
               <NoirFlacLogo />
             </a>
-            <p className="mt-3 text-base leading-relaxed text-[var(--m3-text-muted)]">
+            <p className="mt-2.5 text-base leading-relaxed text-[var(--m3-text-muted)]">
               Hi-Res Android music player by{' '}
               <a
                 href={NOIRFLAC_LINKS.portfolio}
@@ -54,7 +54,7 @@ export function Footer({
               .
             </p>
 
-            <div className="mt-5 flex items-center gap-3">
+            <div className="mt-4 flex items-center gap-3">
               <a
                 href={repoUrl}
                 target="_blank"
@@ -99,10 +99,10 @@ export function Footer({
           {/* Right: Navigation Columns */}
           <div className="grid grid-cols-2 gap-12 sm:gap-20">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--m3-text-subtle)]">
+              <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--m3-text)]">
                 Explore
               </p>
-              <ul className="mt-4 flex flex-col gap-3 text-[15px] text-[var(--m3-text-muted)]">
+              <ul className="mt-3.5 flex flex-col gap-2.5 text-[15px] text-[var(--m3-text-muted)]">
                 <li>
                   <a href="#features" className="transition-colors hover:text-[var(--m3-text)]">
                     Features
@@ -127,10 +127,10 @@ export function Footer({
             </div>
 
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--m3-text-subtle)]">
+              <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--m3-text)]">
                 Project
               </p>
-              <ul className="mt-4 flex flex-col gap-3 text-[15px] text-[var(--m3-text-muted)]">
+              <ul className="mt-3.5 flex flex-col gap-2.5 text-[15px] text-[var(--m3-text-muted)]">
                 <li>
                   <a
                     href={repoUrl}
@@ -167,9 +167,19 @@ export function Footer({
                 <li>
                   <a
                     href="/privacy.html"
-                    className="transition-colors hover:text-[var(--m3-text)]"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--m3-text)]"
                   >
-                    Privacy Policy
+                    <span>Privacy Policy</span>
+                    <MaterialIcon name="arrow_outward" className="h-4 w-4" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/sitemap.xml"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--m3-text)]"
+                  >
+                    <span>Sitemap</span>
+                    <MaterialIcon name="arrow_outward" className="h-4 w-4" />
                   </a>
                 </li>
               </ul>
@@ -178,7 +188,7 @@ export function Footer({
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-8 flex flex-col gap-2 border-t border-[var(--m3-outline)] pt-6 text-sm text-[var(--m3-text-subtle)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-2 border-t border-[var(--m3-outline)] pt-5 text-sm text-[var(--m3-text-subtle)] sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {currentIndiaYear} All rights reserved to{' '}
             <a
