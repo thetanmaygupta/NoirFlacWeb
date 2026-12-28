@@ -1,6 +1,6 @@
-import { PULSET_LINKS } from '../data/pulsetData';
+import { NOIRFLAC_LINKS } from '../data/noirflacData';
 import { MaterialIcon } from './MaterialIcons';
-import { PulseTLogo } from './PulseTLogo';
+import { NoirFlacLogo } from './NoirFlacLogo';
 
 interface FooterProps {
   downloadUrl?: string;
@@ -21,10 +21,10 @@ function getIndianCalendarYear(): string {
 }
 
 export function Footer({
-  downloadUrl = PULSET_LINKS.releases,
-  repoUrl = PULSET_LINKS.repo,
-  releasesUrl = PULSET_LINKS.releases,
-  issuesUrl = PULSET_LINKS.issues,
+  downloadUrl = NOIRFLAC_LINKS.releases,
+  repoUrl = NOIRFLAC_LINKS.repo,
+  releasesUrl = NOIRFLAC_LINKS.releases,
+  issuesUrl = NOIRFLAC_LINKS.issues,
 }: FooterProps) {
   const currentIndiaYear = getIndianCalendarYear();
 
@@ -37,12 +37,13 @@ export function Footer({
               href="#top"
               className="inline-block text-[var(--m3-text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--m3-primary)]"
             >
-              <PulseTLogo />
+              <NoirFlacLogo />
             </a>
             <p className="mt-2 max-w-sm text-sm text-[var(--m3-text-muted)]">
               Hi-Res Android music player by{' '}
               <a
-                href={PULSET_LINKS.portfolio}
+                href={NOIRFLAC_LINKS.portfolio}
+                aria-label="Tanmay Gupta portfolio"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[var(--m3-text)] underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white"
@@ -75,7 +76,7 @@ export function Footer({
               <MaterialIcon name="download" className="h-[22px] w-[22px]" />
             </a>
             <a
-              href={PULSET_LINKS.portfolio}
+              href={NOIRFLAC_LINKS.portfolio}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Developer website"
@@ -85,7 +86,7 @@ export function Footer({
               <MaterialIcon name="language" className="h-[22px] w-[22px]" />
             </a>
             <a
-              href={`mailto:${PULSET_LINKS.email}`}
+              href={`mailto:${NOIRFLAC_LINKS.email}`}
               aria-label="Email developer"
               title="Email"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--m3-outline-strong)] bg-[var(--m3-surface)] text-[var(--m3-text)] transition-colors hover:border-[var(--m3-accent-border)] hover:bg-[var(--m3-surface-high)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--m3-primary)]"
@@ -178,7 +179,8 @@ export function Footer({
           <p>
             &copy; {currentIndiaYear} All rights reserved to{' '}
             <a
-              href={PULSET_LINKS.developer}
+              href={NOIRFLAC_LINKS.developer}
+              aria-label="Tanmay Gupta on GitHub"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--m3-text-muted)] underline decoration-white/25 underline-offset-4 transition-colors hover:text-[var(--m3-text)] hover:decoration-white"
